@@ -1,0 +1,68 @@
+---
+title: 'Pre-Call Video | Southern Tier Web Designs'
+description: "Watch this 2-minute video to see how I build websites and get contractors more Google reviews, with results from real clients."
+preloadImg: ''
+permalink: 'thank-you/'
+hideChatWidget: true
+# Post-booking thank-you page: hidden from search engines and the sitemap
+noindex: true
+sitemap:
+    ignore: true
+    key: Thank You
+    order: 900
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/vsl.css">
+{% endblock %}
+
+{% block body %}
+    
+    <!-- ============================================ -->
+    <!--                   Video                      -->
+    <!-- ============================================ -->
+
+    <section id="video-548">
+        <div class="cs-container">
+            <div class="cs-content">
+                <h1 class="cs-title">Watch This Video Before Our Call</h1>
+                <p class="cs-text">
+                    This 2-minute video shows exactly what I do, with results from real clients. Give it a watch so we can spend our call on your business and your questions.
+                </p>
+            </div>
+            <div class="cs-big-link">
+                <video class="cs-background" controls preload="none"
+                    poster="/assets/images/vsl-cover.jpeg">
+                    <source src="/assets/vsl-1.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="cs-play" aria-label="Play video">
+                    <img class="cs-link-icon" src="/assets/svgs/play-yellow.svg" alt="" width="110" height="110">
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('.cs-big-link').forEach(function (box) {
+            var video = box.querySelector('video');
+            var play = box.querySelector('.cs-play');
+            if (!video || !play) return;
+
+            function hidePlay() { play.classList.add('cs-hidden'); }
+            function showPlay() { play.classList.remove('cs-hidden'); }
+
+            play.addEventListener('click', function () {
+                hidePlay();
+                var p = video.play();
+                // if the browser blocks playback, bring the button back
+                if (p && typeof p.catch === 'function') p.catch(showPlay);
+            });
+            video.addEventListener('play', hidePlay);
+            video.addEventListener('pause', showPlay);
+            video.addEventListener('ended', showPlay);
+        });
+    </script>
+                                    
+{% endblock %}
